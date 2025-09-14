@@ -1,0 +1,56 @@
+CUSTOM SOFTWARE LICENSE AGREEMENT
+
+This Software License Agreement ("Agreement") is entered into by and between Kushal Agrawal ("Licensor"), an individual, and Xeno Company, a business entity ("Licensee"), collectively referred to as the "Parties." This Agreement governs the use of the software product and all associated source code, documentation, and materials ("Software") provided by Licensor to Licensee as part of the assignment for the FDE role.
+
+1. DEFINITIONS
+1.1. "Software" means the codebase, documentation, and all related files for the Shopify Backend Service XenoStore, including all modifications, enhancements, updates, and derivative works.
+1.2. "Authorized User" means any employee, contractor, or agent of Xeno Company who is authorized by Licensee to use the Software solely for Licensee’s internal business purposes.
+
+2. GRANT OF LICENSE
+2.1. Subject to the terms and conditions of this Agreement, Licensor hereby grants to Licensee a perpetual, worldwide, non-exclusive, non-transferable, non-sublicensable, royalty-free license to use, modify, and deploy the Software for any commercial or non-commercial purpose, solely for the internal business operations of Xeno Company.
+2.2. No license is granted to any third party, individual, or entity other than Xeno Company. Any use, reproduction, distribution, or sublicensing of the Software by any party other than Xeno Company is strictly prohibited.
+
+3. OWNERSHIP AND INTELLECTUAL PROPERTY
+3.1. The Software and all intellectual property rights therein are and shall remain the sole and exclusive property of Licensor, Kushal Agrawal. No title to or ownership of the Software or any intellectual property rights associated therewith is transferred to Licensee or any third party under this Agreement.
+3.2. Licensee shall not remove, alter, or obscure any copyright, trademark, or proprietary rights notices on the Software.
+
+4. RESTRICTIONS
+4.1. Licensee shall not, and shall not permit any third party to:
+  (a) Sell, lease, license, sublicense, distribute, or otherwise transfer the Software to any third party;
+  (b) Use the Software for the benefit of any party other than Xeno Company;
+  (c) Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code of the Software, except to the extent expressly permitted by applicable law;
+  (d) Use the Software in any manner that infringes the intellectual property or other rights of any third party or violates any applicable law.
+
+5. CONFIDENTIALITY
+5.1. Licensee acknowledges that the Software contains valuable proprietary information and trade secrets of Licensor. Licensee agrees to maintain the confidentiality of the Software and not to disclose the Software or any part thereof to any third party without the prior written consent of Licensor.
+
+6. WARRANTY DISCLAIMER
+6.1. THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. LICENSOR DOES NOT WARRANT THAT THE SOFTWARE WILL MEET LICENSEE’S REQUIREMENTS OR THAT THE OPERATION OF THE SOFTWARE WILL BE UNINTERRUPTED OR ERROR-FREE.
+
+7. LIMITATION OF LIABILITY
+7.1. IN NO EVENT SHALL LICENSOR BE LIABLE TO LICENSEE OR ANY THIRD PARTY FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, OR USE, ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE USE OR INABILITY TO USE THE SOFTWARE, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+7.2. LICENSOR’S TOTAL LIABILITY TO LICENSEE FOR ANY CLAIM ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE SOFTWARE SHALL NOT EXCEED THE AMOUNT PAID BY LICENSEE TO LICENSOR FOR THE SOFTWARE, IF ANY.
+
+8. TERM AND TERMINATION
+8.1. This Agreement is effective as of the date Licensee first uses the Software and shall continue in perpetuity unless terminated as provided herein.
+8.2. Licensor may terminate this Agreement immediately upon written notice if Licensee breaches any provision of this Agreement. Upon termination, Licensee shall immediately cease all use of the Software and destroy all copies in its possession or control.
+
+9. GOVERNING LAW AND JURISDICTION
+9.1. This Agreement shall be governed by and construed in accordance with the laws of the Republic of India, without regard to its conflict of law principles.
+9.2. Any dispute, controversy, or claim arising out of or relating to this Agreement or the breach, termination, or validity thereof shall be subject to the exclusive jurisdiction of the courts located in Chennai, India. The Parties irrevocably consent to the jurisdiction and venue of such courts.
+
+10. MISCELLANEOUS
+10.1. This Agreement constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersedes all prior or contemporaneous understandings or agreements, whether written or oral, regarding such subject matter.
+10.2. Any amendment or modification of this Agreement must be in writing and signed by both Parties.
+10.3. If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.
+10.4. Failure by either Party to enforce any provision of this Agreement shall not be deemed a waiver of future enforcement of that or any other provision.
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date.
+
+LICENSOR: Kushal Agrawal
+
+LICENSEE: Xeno Company
+
+EFFECTIVE DATE: 15/09/2025
+
+PLACE OF EXECUTION: Chennai, India

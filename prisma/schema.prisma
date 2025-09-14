@@ -1,0 +1,117 @@
+model User {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique
+  password  String
+  name      String?
+  tenantId  String
+  tenant    Tenant  @relation(fields: [tenantId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id          String   @id @default(uuid())
+  name        String
+  shopUrl     String   @unique
+  apiKey      String   @unique
+  accessToken String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  customers Customer[]
+  products  Product[]
+  orders    Order[]
+  users     User[]
+
+  @@map("tenants")
+}
+
+model Customer {
+  id         String   @id @default(uuid())
+  tenantId   String
+  shopifyId  String
+  firstName  String?
+  lastName   String?
+  email      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@unique([tenantId, shopifyId])
+  @@index([tenantId])
+  @@map("customers")
+}
+
+model Product {
+  id        String   @id @default(uuid())
+  tenantId  String
+  shopifyId String
+  title     String
+  price     Decimal  @db.Decimal(10, 2)
+  inventory Int      @default(0) // New inventory field
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@unique([tenantId, shopifyId])
+  @@index([tenantId])
+  @@map("products")
+}
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Decimal  @db.Decimal(10, 2)
+
+  // Relations
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, productId])
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Order {
+  id         String   @id @default(uuid())
+  tenantId   String
+  shopifyId  String
+  customerId String?
+  totalPrice Decimal  @db.Decimal(10, 2)
+  currency   String   @default("USD")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderItems OrderItem[]
+
+  @@unique([tenantId, shopifyId])
+  @@index([tenantId])
+  @@index([customerId])
+  @@map("orders")
+}
