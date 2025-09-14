@@ -93,24 +93,25 @@ To fetch real data from your Shopify store, you'll need:
 1. Sign up for [Prisma Accelerate](https://www.prisma.io/accelerate)
 2. Create a new project and get your connection string
 3. Set `DATABASE_URL` to your Prisma Accelerate connection string
-4. Set `PRISMA_ACCELERATE=true` in your environment
-
-## 📚 API Documentation
-
-Once the server is running, visit:
-- **Swagger UI**: `http://localhost:3000/docs`
 - **Health Check**: `http://localhost:3000/healthz`
 
+
+- Multi-tenant architecture with secure API key and JWT authentication
+- Automated Shopify sync (every 30 minutes) and manual sync endpoints
+- Inventory management: snapshot and low-inventory endpoints
+- Advanced analytics: top-selling products, revenue trends, customer insights
+- RESTful API with OpenAPI/Swagger docs
+- Robust error handling, logging, and security best practices
 ## 🔑 Authentication
 
 The API uses API key authentication:
 
-- **Tenant API Key**: Required for tenant-specific operations
-- **Admin API Key**: Required for tenant management operations
-
-### Headers
-
 ```bash
+
+- Node.js 18+
+- PostgreSQL database
+- Shopify store with API access (access token)
+- Prisma Accelerate (optional, for connection pooling)
 # For tenant operations
 x-api-key: your-tenant-api-key
 
@@ -131,6 +132,10 @@ POST /api/tenants
   "accessToken": "shpat_1234567890abcdef"
 }
 
+
+1. Create a private app in your Shopify admin and generate an access token (`shpat_...`).
+2. Grant permissions: `read_customers`, `read_products`, `read_orders`.
+3. Note your store URL (e.g., `https://your-store.myshopify.com`).
 # Get all tenants
 GET /api/tenants
 
@@ -169,6 +174,25 @@ Headers: x-api-key: your-tenant-api-key
 ### Data Retrieval
 
 ```bash
+
+1. **Clone and install:**
+   ```bash
+   git clone <repository-url>
+   cd Shopify_Backend_Service_XenoStore
+   npm install
+   ```
+2. **Configure environment:**
+   - Copy `.env.example` to `.env` and fill in your database and Shopify credentials.
+3. **Database setup:**
+   ```bash
+   npm run prisma:generate
+   npm run prisma:migrate
+   npm run prisma:seed # optional, to fetch initial data
+   ```
+4. **Start server:**
+   ```bash
+   npm run dev
+   ```
 # Get customers
 GET /api/customers/{tenantId}?page=1&limit=20&search=john
 Headers: x-api-key: your-tenant-api-key
@@ -186,21 +210,29 @@ Headers: x-api-key: your-tenant-api-key
 
 ```bash
 # Get tenant summary
+
+| Variable              | Description                        |
+|-----------------------|------------------------------------|
+| DATABASE_URL          | PostgreSQL/Prisma connection string|
+| SHOPIFY_SHOP_URL      | Your Shopify store URL             |
+| SHOPIFY_ACCESS_TOKEN  | Shopify API access token           |
+| JWT_SECRET            | JWT signing secret                 |
+| ADMIN_API_KEY         | Admin key for tenant ops           |
+| SYNC_CRON_EXPRESSION  | Cron for Shopify sync (default 30m)|
 GET /api/metrics/{tenantId}/summary
 Headers: x-api-key: your-tenant-api-key
 
 # Get top customers
-GET /api/metrics/{tenantId}/top-customers?limit=5
-Headers: x-api-key: your-tenant-api-key
 
 # Get orders by date
+
+- Swagger UI: [http://localhost:3000/docs](http://localhost:3000/docs)
+- Health Check: [http://localhost:3000/healthz](http://localhost:3000/healthz)
 GET /api/metrics/{tenantId}/orders-by-date?from=2024-01-01&to=2024-01-31
 Headers: x-api-key: your-tenant-api-key
 
 # Get revenue trends
 GET /api/metrics/{tenantId}/revenue-trends?months=12
-Headers: x-api-key: your-tenant-api-key
-```
 
 ## 🚀 Deployment
 
@@ -213,6 +245,10 @@ Headers: x-api-key: your-tenant-api-key
 ### Heroku
 
 1. Create a new Heroku app
+
+- **Tenant API Key**: Required for all tenant-specific endpoints (header: `x-api-key`)
+- **JWT**: Returned on user signup/login, required for protected user endpoints
+- **Admin API Key**: For admin/tenant management (header: `x-admin-key`)
 2. Add PostgreSQL addon
 3. Set environment variables
 4. Deploy using Git
@@ -247,6 +283,29 @@ curl -X POST http://localhost:3000/api/tenants \
   -d '{
     "name": "My Shopify Store",
     "shopUrl": "my-store.myshopify.com",
+
+### User Auth
+```bash
+# Signup
+POST /api/user/signup
+{
+  "email": "user@example.com",
+  "password": "yourpassword",
+  "name": "User Name",
+  "tenantId": "..."
+}
+
+# Login
+POST /api/user/login
+{
+  "email": "user@example.com",
+  "password": "yourpassword"
+}
+
+# Get tenant info (JWT required)
+GET /api/user/tenant
+Headers: Authorization: Bearer <jwt>
+```
     "accessToken": "shpat_1234567890abcdef"
   }'
 ```
@@ -281,18 +340,65 @@ curl -X GET http://localhost:3000/api/metrics/{tenantId}/top-customers?limit=5 \
 
 ## 🔄 Automated Sync
 
-The service includes a built-in scheduler that automatically syncs data every 30 minutes. You can also trigger manual syncs:
 
 ```bash
+# Customers
+GET /api/customers/{tenantId}?page=1&limit=20&search=...
+# Products (with inventory)
+GET /api/products/{tenantId}?page=1&limit=20&minPrice=...&maxPrice=...
+# Orders (with order items)
+GET /api/orders/{tenantId}?page=1&limit=20&from=...&to=...
+```
+The service includes a built-in scheduler that automatically syncs data every 30 minutes. You can also trigger manual syncs:
+
+
+```bash
+# Inventory snapshot
+GET /api/inventory/{tenantId}/snapshot
+# Low inventory products
+GET /api/inventory/{tenantId}/low?threshold=10
+# Top selling products
+GET /api/metrics/{tenantId}/top-selling-products?limit=5
+# Revenue trends, customer stats, etc.
+GET /api/metrics/{tenantId}/summary
+GET /api/metrics/{tenantId}/top-customers?limit=5
+GET /api/metrics/{tenantId}/orders-by-date?from=...&to=...
+GET /api/metrics/{tenantId}/revenue-trends?months=12
+```
+```bash
 # Manual sync for specific tenant
+
+- API key and JWT authentication
+- Input validation and error handling
+- CORS, Helmet, and rate limiting
+- Prisma ORM for SQL injection protection
+- Logging and monitoring (Pino, Morgan)
 curl -X POST http://localhost:3000/api/sync/{tenantId} \
   -H "x-admin-key: your-admin-api-key"
 
-# Manual sync for all tenants
-curl -X POST http://localhost:3000/api/sync \
-  -H "x-admin-key: your-admin-api-key"
+```
+src/
+├── config/           # Env config
+├── db/               # Prisma client
+├── middleware/       # Auth, error, tenant middlewares
+├── modules/          # Feature modules (tenants, customers, products, orders, inventory, metrics)
+├── services/         # Business logic
+├── utils/            # Helpers
+├── docs/             # Swagger/OpenAPI
+├── routes/           # API routers
+└── server.ts         # App entrypoint
 ```
 
+# Manual sync for all tenants
+
+- Supported: Render, Heroku, Railway, Vercel, Docker
+- Set all required environment variables
+- Use `npm run build` and `npm start` for production
+curl -X POST http://localhost:3000/api/sync \
+  -H "x-admin-key: your-admin-api-key"
+
+See LICENSE file. This software is proprietary to Kushal Agrawal and licensed exclusively to Xeno Company for internal and commercial use. All rights reserved.
+```
 ## 🛠️ Development
 
 ### Available Scripts
@@ -356,16 +462,9 @@ src/
 - **Error Tracking**: Centralized error handling
 - **Performance Monitoring**: Request timing and database queries
 
-## 🚧 Known Limitations
-
-- **Single Database Multi-tenant**: All tenants share the same database
-- **Scheduler vs Webhooks**: Uses polling instead of real-time webhooks
-- **Rate Limiting**: Basic rate limiting implementation
-- **Authentication**: API key only (no OAuth/JWT)
-
 ## 📄 License
 
-MIT License - see LICENSE file for details.
+CUSTOM License - see LICENSE file for details.
 
 ## 📞 Support
 
